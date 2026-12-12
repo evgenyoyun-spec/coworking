@@ -1,0 +1,67 @@
+erDiagram
+    app_users ||--o{ bookings : "user_id"
+    app_users ||--o{ maintenance_requests : "user_id"
+    locations ||--o{ workspaces : "location_id"
+    workspaces ||--o{ bookings : "workspace_id"
+    workspaces ||--o{ maintenance_requests : "workspace_id"
+    workspaces ||--o{ equipment : "workspace_id"
+    tariffs ||--o{ bookings : "tariff_id"
+
+    app_users {
+        bigint id PK
+        varchar username UK
+        varchar password
+        varchar full_name
+        varchar role
+        boolean blocked
+    }
+
+    locations {
+        bigint id PK
+        varchar name
+        varchar city
+        varchar address
+        varchar phone
+    }
+
+    workspaces {
+        bigint id PK
+        varchar name
+        varchar type
+        int capacity
+        decimal hourly_rate
+        bigint location_id FK
+    }
+
+    tariffs {
+        bigint id PK
+        varchar name UK
+        int discount_percent
+        varchar description
+    }
+
+    bookings {
+        bigint id PK
+        bigint user_id FK
+        bigint workspace_id FK
+        bigint tariff_id FK
+        datetime start_time
+        int hours
+        varchar status
+    }
+
+    equipment {
+        bigint id PK
+        varchar name
+        varchar serial_number UK
+        varchar equipment_condition
+        bigint workspace_id FK
+    }
+
+    maintenance_requests {
+        bigint id PK
+        bigint user_id FK
+        bigint workspace_id FK
+        varchar description
+        varchar status
+    }

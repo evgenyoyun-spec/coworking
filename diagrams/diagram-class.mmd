@@ -1,0 +1,116 @@
+classDiagram
+    direction LR
+
+    class User {
+        +Long id
+        +String username
+        +String password
+        +String fullName
+        +Role role
+        +boolean blocked
+    }
+
+    class Location {
+        +Long id
+        +String name
+        +String city
+        +String address
+        +String phone
+    }
+
+    class Workspace {
+        +Long id
+        +String name
+        +WorkspaceType type
+        +int capacity
+        +Double hourlyRate
+        +Long locationId
+        +String locationName
+    }
+
+    class Tariff {
+        +Long id
+        +String name
+        +int discountPercent
+        +String description
+    }
+
+    class Booking {
+        +Long id
+        +Long userId
+        +String userName
+        +Long workspaceId
+        +String workspaceName
+        +Long tariffId
+        +String tariffName
+        +Date startTime
+        +int hours
+        +BookingStatus status
+    }
+
+    class Equipment {
+        +Long id
+        +String name
+        +String serialNumber
+        +EquipmentCondition condition
+        +Long workspaceId
+        +String workspaceName
+    }
+
+    class MaintenanceRequest {
+        +Long id
+        +Long userId
+        +String userName
+        +Long workspaceId
+        +String workspaceName
+        +String description
+        +RequestStatus status
+    }
+
+    class Role {
+        <<enumeration>>
+        ADMIN
+        USER
+    }
+
+    class WorkspaceType {
+        <<enumeration>>
+        OPEN_SPACE
+        MEETING_ROOM
+        PRIVATE_OFFICE
+    }
+
+    class BookingStatus {
+        <<enumeration>>
+        ACTIVE
+        COMPLETED
+        CANCELLED
+    }
+
+    class EquipmentCondition {
+        <<enumeration>>
+        WORKING
+        BROKEN
+        IN_REPAIR
+    }
+
+    class RequestStatus {
+        <<enumeration>>
+        NEW
+        IN_PROGRESS
+        DONE
+    }
+
+    Location "1" --> "0..*" Workspace : содержит
+    Workspace "1" --> "0..*" Equipment : оснащено
+    User "1" --> "0..*" Booking : бронирует
+    Workspace "1" --> "0..*" Booking : забронировано
+    Tariff "1" --> "0..*" Booking : применяется
+    User "1" --> "0..*" MaintenanceRequest : подает
+    Workspace "1" --> "0..*" MaintenanceRequest : относится к
+
+    User ..> Role
+    Workspace ..> WorkspaceType
+    Booking ..> BookingStatus
+    Equipment ..> EquipmentCondition
+    MaintenanceRequest ..> RequestStatus

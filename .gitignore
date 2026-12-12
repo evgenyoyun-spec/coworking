@@ -1,0 +1,40 @@
+# Сборка Maven
+target/
+*.jar.original
+dependency-reduced-pom.xml
+
+# IDE: IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# IDE: Eclipse / VS Code / NetBeans
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+.apt_generated/
+nbproject/
+
+# Логи и временные файлы
+*.log
+logs/
+*.tmp
+*.swp
+*~
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Данные Docker (MySQL хранится в volume, в проект не нужен)
+db/

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирования · Коворкинг</title>
+  <link rel="stylesheet" href="/bookings/bookings.css">
+  <script src="/bookings/bookings.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Коворкинг</strong>
+    <div id="account" hidden><span id="identity"></span> <button id="logout" type="button">Выйти</button></div>
+  </header>
+  <main>
+    <h1>Бронирования</h1>
+    <p id="notice" role="status" hidden></p>
+
+    <section id="auth" hidden>
+      <h2 id="auth-title">Вход</h2>
+      <form id="auth-form">
+        <label id="name-row" hidden>ФИО <input name="fullName" autocomplete="name" disabled></label>
+        <label>Логин <input name="username" autocomplete="username" required></label>
+        <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+        <div class="actions">
+          <button id="auth-submit" class="primary">Войти</button>
+          <button id="auth-toggle" type="button">Регистрация</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="bookings" hidden>
+      <div class="actions">
+        <button id="add" class="primary" type="button">Добавить</button>
+        <button id="edit" type="button" disabled>Редактировать</button>
+        <button id="remove" class="danger" type="button" disabled>Удалить</button>
+        <button id="refresh" type="button">Обновить</button>
+      </div>
+      <p id="empty" hidden>Бронирований пока нет.</p>
+      <div class="table-wrap">
+        <table aria-label="Список бронирований">
+          <thead><tr>
+            <th scope="col">Выбор</th>
+            <th scope="col" aria-sort="descending"><button type="button" data-sort="id">ID ↓</button></th>
+            <th scope="col"><button type="button" data-sort="userName">Пользователь</button></th>
+            <th scope="col"><button type="button" data-sort="workspaceName">Рабочее место</button></th>
+            <th scope="col"><button type="button" data-sort="tariffName">Тариф</button></th>
+            <th scope="col"><button type="button" data-sort="startTime">Начало</button></th>
+            <th scope="col"><button type="button" data-sort="hours">Часов</button></th>
+            <th scope="col"><button type="button" data-sort="status">Статус</button></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h2 id="editor-title"></h2>
+    <p id="editor-error" class="error" role="alert" hidden></p>
+    <form id="booking-form">
+      <label>Пользователь <select name="userId" required></select></label>
+      <label>Рабочее место <select name="workspaceId" required></select></label>
+      <label>Тариф <select name="tariffId" required></select></label>
+      <label>Начало <input name="startTime" type="datetime-local" required></label>
+      <label>Часов <input name="hours" type="number" min="1" step="1" required></label>
+      <label>Статус <select name="status" required></select></label>
+      <div class="actions">
+        <button class="primary">Сохранить</button>
+        <button id="cancel" type="button">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="delete-title">
+    <h2 id="delete-title">Удаление бронирования</h2>
+    <p id="delete-question"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Отмена</button>
+      <button value="delete" class="danger">Удалить</button>
+    </form>
+  </dialog>
+</body>
+</html>

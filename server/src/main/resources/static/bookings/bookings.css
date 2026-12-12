@@ -1,0 +1,44 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #17283b;
+  background: #f3f6fa;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .8rem max(1.25rem, calc((100% - 1120px) / 2));
+  color: #fff;
+  background: #122a42;
+}
+
+main { width: min(1120px, calc(100% - 2.5rem)); margin: 2rem auto; }
+h1, h2 { line-height: 1.2; margin-top: 0; }
+#auth { max-width: 405px; padding: 1.4rem; background: #fff; border: 1px solid #d5dfeb; border-radius: .7rem; }
+#identity { margin-right: .55rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+button, input, select { font: inherit; }
+button { padding: .45rem .75rem; background: #fff; color: #17283b; border: 1px solid #99abc0; border-radius: .35rem; cursor: pointer; }
+button:disabled { opacity: .48; cursor: default; }
+button.primary { color: #fff; background: #145a9a; border-color: #145a9a; }
+button.danger { color: #9c2020; }
+:focus-visible { outline: 3px solid #d77f00; outline-offset: 2px; }
+
+label { display: grid; gap: .2rem; margin-bottom: .85rem; font-weight: 600; }
+label input, label select { width: 100%; padding: .5rem; border: 1px solid #99abc0; border-radius: .35rem; background: #fff; color: #17283b; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .6rem .65rem; border-bottom: 1px solid #d5dfeb; text-align: left; }
+th { background: #e4edf7; white-space: nowrap; }
+th button { background: transparent; padding: .2rem; border-color: transparent; font-weight: 650; }
+tr:has(input:checked) { background: #edf5ff; }
+#notice, .error { padding: .65rem .85rem; border-radius: .35rem; background: #e4edf7; }
+#notice.error, .error { color: #811b1b; background: #fff1ef; }
+dialog { width: min(490px, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 1.3rem; border: 1px solid #99abc0; border-radius: .7rem; color: #17283b; }
+dialog::backdrop { background: rgb(18 42 66 / 45%); }

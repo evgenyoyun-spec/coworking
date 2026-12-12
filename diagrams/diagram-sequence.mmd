@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor A as Пользователь А (Swing)
+    actor B as Пользователь Б (Swing)
+    participant Hes as Hessian (HTTP)
+    participant Svc as WorkspaceServiceImpl
+    participant Repo as WorkspaceRepository
+    participant DB as MySQL
+
+    Note over A: Открыл диалог редактирования id=5
+    B->>Hes: delete(5)
+    Hes->>Svc: delete(5)
+    Svc->>Repo: findById(5)
+    Repo->>DB: SELECT ... WHERE id=5
+    DB-->>Repo: строка
+    Svc->>Repo: delete(entity) + flush()
+    Repo->>DB: DELETE id=5
+    DB-->>Svc: OK
+    Svc-->>Hes: void
+    Hes-->>B: OK, таблица обновлена
+
+    A->>Hes: update(dto id=5)
+    Hes->>Svc: update(dto)
+    Svc->>Repo: findById(5)
+    Repo->>DB: SELECT ... WHERE id=5
+    DB-->>Repo: пусто
+    Repo-->>Svc: Optional.empty()
+    Svc-->>Hes: throw EntityNotFoundException (объект был удален другим пользователем)
+    Hes-->>A: HessianRuntimeException (текст исключения)
+    Note over A: ErrorHandler убирает имя класса
+    A->>A: JOptionPane.showMessageDialog (ERROR_MESSAGE)
+    A->>A: закрыть диалог, reload() таблицы
